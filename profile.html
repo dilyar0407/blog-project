@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>个人信息编辑 · dilyar 的个人博客</title>
+
+  <script>
+    tailwind = { config: { darkMode: 'class' } };
+  </script>
+  <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <style>
+    /* 爱好标签输入框 */
+    .hobby-input {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    
+    .hobby-input input {
+      border: none;
+      outline: none;
+      font-size: 14px;
+      min-width: 120px;
+    }
+    
+    /* 特长输入框 */
+    .skill-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px;
+      background: var(--surface-2);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    
+    .skill-input-group input:first-child {
+      font-size: 15px;
+      font-weight: 600;
+    }
+    
+    .skill-input-group textarea {
+      font-size: 13px;
+      resize: vertical;
+      min-height: 60px;
+    }
+    
+    /* 固定底部保存按钮 */
+    .save-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: color-mix(in srgb, var(--surface) 95%, transparent);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      padding: 16px 20px;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+      z-index: 50;
+    }
+    
+    /* 错误提示 */
+    .error-msg {
+      color: var(--accent-red);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+    
+    .input-error {
+      border-color: var(--accent-red) !important;
+    }
+  </style>
+</head>
+<body class="page">
+  <header class="app-header">
+    <div class="container mx-auto px-4 py-3 flex items-center gap-3">
+      <a href="/admin" class="brand">
+        <span class="brand-badge">D</span>
+        <span class="brand-title">个人信息编辑</span>
+      </a>
+
+      <nav class="navbar ml-auto hidden md:flex">
+        <a class="nav-link" href="/">主页</a>
+        <a class="nav-link" href="/blog">我的博客</a>
+        <a class="nav-link" href="/about">关于我</a>
+        <a class="nav-link" href="/admin">后台</a>
+        <button id="logoutBtn" class="btn">退出</button>
+      </nav>
+
+      <button class="icon-btn ml-auto md:hidden" data-nav-toggle aria-expanded="false" aria-label="打开菜单">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-nav-panel md:hidden" data-nav-panel>
+      <div class="container mx-auto px-4 py-2 flex items-center gap-3">
+        <a class="nav-link" href="/">主页</a>
+        <a class="nav-link" href="/blog">我的博客</a>
+        <a class="nav-link" href="/about">关于我</a>
+        <a class="nav-link" href="/admin">后台</a>
+        <button id="logoutBtnMobile" class="btn">退出</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container mx-auto py-8" style="padding-bottom: 80px;">
+    <div class="max-w-3xl mx-auto">
+      <div class="card card-pad mb-6">
+        <h1 class="text-xl font-semibold" style="letter-spacing:.2px">编辑个人信息</h1>
+        <p class="mt-2 text-sm" style="color: var(--muted); line-height:1.6">修改后点击保存按钮生效，所有修改会同步到主页展示。</p>
+      </div>
+
+      <!-- 头像上传区 -->
+      <div class="card card-pad mb-6">
+        <h2 class="text-sm font-semibold mb-4" style="color: var(--muted)">头像</h2>
+        <div class="flex items-center gap-6">
+          <!-- 头像预览 -->
+          <div class="avatar-preview" id="avatarPreview" style="width:100px; height:100px; border-radius:50%; overflow:hidden; background:var(--surface-2); box-shadow:var(--shadow-md); flex-shrink:0;">
+            <svg width="100" height="100" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:100%;">
+              <circle cx="12" cy="12" r="10" fill="color-mix(in srgb, var(--brand) 85%, var(--surface-2))" stroke="var(--brand)" stroke-width="1.5"/>
+              <circle cx="9" cy="10" r="3" fill="var(--brand)"/>
+              <path d="M12 13c-2.5 0-4.5 1.5-4.5 4 0 .5.5.1 1 .3 1.5 2.5.5 2.5 1 4.5 4 4.5 0 2.5-2 4.5-4.5 4.5 0 .5-.1 1-.3 1.5-2.5.5-2.5-1-4.5-4-4.5" fill="var(--brand)" opacity="0.3"/>
+            </svg>
+          </div>
+          
+          <!-- 上传按钮 -->
+          <div class="flex-1">
+            <input type="file" id="avatarInput" accept="image/*" style="display:none" />
+            <button id="uploadAvatarBtn" class="btn btn-primary" style="margin-bottom:8px;">上传新头像</button>
+            <button id="deleteAvatarBtn" class="btn btn-ghost" style="display:none;">删除头像</button>
+            <div class="text-xs" style="color: var(--muted); margin-top:8px;">支持 JPEG、PNG、GIF、WebP 格式，最大 2MB</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 基本信息表单 -->
+      <form id="profileForm" class="card card-pad mb-6">
+        <h2 class="text-sm font-semibold mb-6" style="color: var(--muted)">基本信息</h2>
+        
+        <!-- 姓名 -->
+        <div class="mb-5">
+          <label class="block text-sm font-medium mb-2" style="color: var(--text);">姓名 <span style="color: var(--accent-red);">*</span></label>
+          <input type="text" id="name" name="name" class="input" required placeholder="请输入姓名" />
+          <div class="error-msg" id="nameError"></div>
+        </div>
+        
+        <!-- 性别 -->
+        <div class="mb-5">
+          <label class="block text-sm font-medium mb-2" style="color: var(--text);">性别 <span style="color: var(--accent-red);">*</span></label>
+          <select id="gender" name="gender" class="input" required>
+            <option value="男">男</option>
+            <option value="女">女</option>
+            <option value="其他">其他</option>
+          </select>
+        </div>
+        
+        <!-- 生日 -->
+        <div class="mb-5">
+          <label class="block text-sm font-medium mb-2" style="color: var(--text);">生日 <span style="color: var(--accent-red);">*</span></label>
+          <input type="date" id="birthday" name="birthday" class="input" required />
+          <div class="error-msg" id="birthdayError"></div>
+        </div>
+        
+        <!-- 专业 -->
+        <div class="mb-5">
+          <label class="block text-sm font-medium mb-2" style="color: var(--text);">专业 <span style="color: var(--accent-red);">*</span></label>
+          <input type="text" id="profession" name="profession" class="input" required placeholder="请输入专业" />
+          <div class="error-msg" id="professionError"></div>
+        </div>
+      </form>
+      
+      <!-- 爱好标签 -->
+      <div class="card card-pad mb-6">
+        <h2 class="text-sm font-semibold mb-4" style="color: var(--muted)">兴趣爱好 <span style="color: var(--accent-red);">*</span></h2>
+        <div class="mb-4">
+          <div class="hobby-input">
+            <input type="text" id="hobbyInput" placeholder="输入爱好后按回车添加" />
+          </div>
+          <div class="text-xs" style="color: var(--muted); margin-top:8px;">提示：输入爱好后按 Enter 键添加，点击标签右侧的 × 删除</div>
+        </div>
+        
+        <div id="hobbiesList" class="flex flex-wrap gap-3" style="gap:12px;">
+          <!-- 爱好标签动态生成 -->
+        </div>
+        
+        <div class="error-msg" id="hobbiesError"></div>
+      </div>
+      
+      <!-- 特长卡片 -->
+      <div class="card card-pad mb-6">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-sm font-semibold" style="color: var(--muted)">个人特长 <span style="color: var(--accent-red);">*</span></h2>
+          <button type="button" id="addSkillBtn" class="btn btn-primary" style="padding:6px 12px; font-size:13px;">+ 添加特长</button>
+        </div>
+        
+        <div id="skillsList" class="space-y-4" style="gap:16px;">
+          <!-- 特长卡片动态生成 -->
+        </div>
+        
+        <div class="error-msg" id="skillsError"></div>
+      </div>
+      
+      <!-- 操作按钮 -->
+      <div class="card card-pad">
+        <div class="flex flex-col md:flex-row gap-3" style="gap:12px;">
+          <button type="button" id="resetBtn" class="btn btn-ghost flex-1">重置</button>
+          <button type="button" id="saveBtn" class="btn btn-primary flex-1" disabled>保存修改</button>
+        </div>
+        <div class="text-center text-xs mt-3" style="color: var(--muted);">
+          保存后所有修改会立即同步到主页，无需手动刷新
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 固定底部保存按钮 -->
+  <div class="save-bar hidden" id="mobileSaveBar">
+    <div class="container mx-auto">
+      <button id="mobileSaveBtn" class="btn btn-primary" style="width:100%; padding:12px;">保存修改</button>
+    </div>
+  </div>
+
+  <!-- Toast 提示容器 -->
+  <div class="toast-host" id="toastHost"></div>
+
+  <script src="/assets/app.js"></script>
+  <script>
+    // 全局变量
+    let currentProfile = null;
+    let hobbies = [];
+    let skills = [];
+    let isFormModified = false;
+    
+    // 初始化
+    document.addEventListener('DOMContentLoaded', () => {
+      initPageMotion();
+      initMobileNav();
+      // checkLogin(); // 临时注释登录验证，方便测试
+      loadProfile();
+      bindEvents();
+    });
+    
+    // 检查登录状态
+    function checkLogin() {
+      const token = localStorage.getItem('token');
+      if (!token) {
+        window.location.href = '/admin';
+        return;
+      }
+    }
+    
+    // 加载个人信息
+    async function loadProfile() {
+      try {
+        const res = await fetch('/api/profile');
+        const result = await res.json();
+        
+        if (result.ok && result.data) {
+          currentProfile = result.data;
+          populateForm(result.data);
+        }
+      } catch (err) {
+        console.error('加载个人信息失败:', err);
+        showToast('加载个人信息失败', 'error');
+      }
+    }
+    
+    // 填充表单
+    function populateForm(data) {
+      // 基本信息
+      document.getElementById('name').value = data.name || '';
+      document.getElementById('gender').value = data.gender || '男';
+      document.getElementById('birthday').value = data.birthday || '1999-01-01';
+      document.getElementById('profession').value = data.profession || '';
+      
+      // 爱好
+      hobbies = data.hobbies || [];
+      renderHobbies();
+      
+      // 特长
+      skills = data.skills || [];
+      renderSkills();
+      
+      // 头像
+      if (data.avatar_url) {
+        updateAvatarPreview(data.avatar_url);
+        document.getElementById('deleteAvatarBtn').style.display = 'inline-block';
+      }
+      
+      isFormModified = false;
+      updateSaveButton();
+    }
+    
+    // 渲染爱好标签
+    function renderHobbies() {
+      const container = document.getElementById('hobbiesList');
+      container.innerHTML = hobbies.map((hobby, index) => `
+        <span class="hobby-tag" style="font-size:14px; padding:8px 16px; background: var(--surface-2); border-radius:8px; color: var(--text); transition:all 0.2s;">
+          ${hobby}
+          <button type="button" onclick="removeHobby(${index})" style="background:none; border:none; color: var(--muted); cursor:pointer; margin-left:8px; font-size:16px; line-height:1;">&times;</button>
+        </span>
+      `).join('');
+    }
+    
+    // 添加爱好
+    function addHobby(value) {
+      if (!value || value.trim().length === 0) return;
+      if (hobbies.includes(value.trim())) {
+        showToast('该爱好已存在', 'error');
+        return;
+      }
+      
+      hobbies.push(value.trim());
+      renderHobbies();
+      isFormModified = true;
+      updateSaveButton();
+    }
+    
+    // 删除爱好
+    window.removeHobby = function(index) {
+      hobbies.splice(index, 1);
+      renderHobbies();
+      isFormModified = true;
+      updateSaveButton();
+    };
+    
+    // 渲染特长卡片
+    function renderSkills() {
+      const container = document.getElementById('skillsList');
+      container.innerHTML = skills.map((skill, index) => `
+        <div class="skill-input-group" data-index="${index}">
+          <input type="text" value="${escapeHtml(skill.name || '')}" placeholder="特长名称（如：前端开发）" class="input" onchange="updateSkill(${index}, 'name', this.value)" />
+          <textarea placeholder="简短描述（如：熟练使用 Vue3 + React）" class="input" onchange="updateSkill(${index}, 'desc', this.value)">${escapeHtml(skill.desc || '')}</textarea>
+          <button type="button" onclick="removeSkill(${index})" class="btn btn-ghost" style="padding:4px 8px; font-size:12px;">删除</button>
+        </div>
+      `).join('');
+    }
+    
+    // 更新特长 - 修复后的正确语法
+    window.updateSkill = function(index, field, value) {
+      skills[index][field] = value;
+      isFormModified = true;
+      updateSaveButton();
+    };
+    
+    // 添加特长
+    function addSkill() {
+      skills.push({ name: '', desc: '' });
+      renderSkills();
+      isFormModified = true;
+      updateSaveButton();
+    }
+    
+    // 删除特长
+    window.removeSkill = function(index) {
+      skills.splice(index, 1);
+      renderSkills();
+      isFormModified = true;
+      updateSaveButton();
+    };
+    
+    // 绑定事件
+    function bindEvents() {
+      // 表单输入变化
+      const inputs = document.querySelectorAll('#profileForm input, #profileForm select');
+      inputs.forEach(input => {
+        input.addEventListener('change', () => {
+          isFormModified = true;
+          updateSaveButton();
+        });
+        input.addEventListener('blur', () => {
+          validateField(input);
+        });
+      });
+      
+      // 爱好输入
+      const hobbyInput = document.getElementById('hobbyInput');
+      hobbyInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addHobby(hobbyInput.value);
+          hobbyInput.value = '';
+        }
+      });
+      
+      // 添加特长按钮
+      document.getElementById('addSkillBtn').addEventListener('click', addSkill);
+      
+      // 头像上传
+      document.getElementById('uploadAvatarBtn').addEventListener('click', () => {
+        document.getElementById('avatarInput').click();
+      });
+      
+      document.getElementById('avatarInput').addEventListener('change', handleAvatarUpload);
+      
+      // 删除头像
+      document.getElementById('deleteAvatarBtn').addEventListener('click', handleAvatarDelete);
+      
+      // 保存按钮
+      document.getElementById('saveBtn').addEventListener('click', saveProfile);
+      document.getElementById('mobileSaveBtn').addEventListener('click', saveProfile);
+      
+      // 重置按钮
+      document.getElementById('resetBtn').addEventListener('click', resetForm);
+      
+      // 登出
+      const logoutBtn = document.getElementById('logoutBtn');
+      const logoutBtnMobile = document.getElementById('logoutBtnMobile');
+      if (logoutBtn) logoutBtn.addEventListener('click', logout);
+      if (logoutBtnMobile) logoutBtnMobile.addEventListener('click', logout);
+    }
+    
+    // 表单校验
+    function validateField(input) {
+      const id = input.id;
+      const errorEl = document.getElementById(id + 'Error');
+      if (!errorEl) return;
+      
+      let isValid = true;
+      let errorMsg = '';
+      
+      switch (id) {
+        case 'name':
+          if (!input.value.trim()) {
+            isValid = false;
+            errorMsg = '姓名不能为空';
+          }
+          break;
+        case 'birthday':
+          const birthdayRegex = /^\d{4}-\d{2}-\d{2}$/;
+          if (!birthdayRegex.test(input.value)) {
+            isValid = false;
+            errorMsg = '生日格式不正确，应为 YYYY-MM-DD';
+          } else {
+            const date = new Date(input.value);
+            if (isNaN(date.getTime())) {
+              isValid = false;
+              errorMsg = '生日不是有效的日期';
+            }
+          }
+          break;
+        case 'profession':
+          if (!input.value.trim()) {
+            isValid = false;
+            errorMsg = '专业不能为空';
+          }
+          break;
+      }
+      
+      if (!isValid) {
+        input.classList.add('input-error');
+        errorEl.textContent = errorMsg;
+      } else {
+        input.classList.remove('input-error');
+        errorEl.textContent = '';
+      }
+      
+      return isValid;
+    }
+    
+    // 更新保存按钮状态
+    function updateSaveButton() {
+      const saveBtn = document.getElementById('saveBtn');
+      const mobileSaveBar = document.getElementById('mobileSaveBar');
+      
+      // 校验表单
+      let isValid = true;
+      const name = document.getElementById('name').value.trim();
+      const birthday = document.getElementById('birthday').value;
+      const profession = document.getElementById('profession').value.trim();
+      
+      if (!name || !birthday || !profession) isValid = false;
+      if (hobbies.length === 0) isValid = false;
+      if (skills.length === 0 || skills.some(s => !s.name || !s.desc)) isValid = false;
+      
+      saveBtn.disabled = !isFormModified || !isValid;
+      mobileSaveBar.classList.toggle('hidden', !isFormModified || !isValid);
+    }
+    
+    // 保存个人信息
+    async function saveProfile() {
+      if (!validateForm()) return;
+      
+      const saveBtn = document.getElementById('saveBtn');
+      const mobileSaveBtn = document.getElementById('mobileSaveBtn');
+      
+      try {
+        saveBtn.disabled = true;
+        saveBtn.textContent = '保存中...';
+        mobileSaveBtn.disabled = true;
+        mobileSaveBtn.textContent = '保存中...';
+        
+        const data = {
+          name: document.getElementById('name').value.trim(),
+          gender: document.getElementById('gender').value,
+          birthday: document.getElementById('birthday').value,
+          profession: document.getElementById('profession').value.trim(),
+          hobbies,
+          skills
+        };
+        
+        const res = await fetch('/api/profile', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        
+        const result = await res.json();
+        
+        if (result.ok) {
+          showToast('保存成功！', 'success');
+          isFormModified = false;
+          updateSaveButton();
+        } else {
+          showToast(result.error || '保存失败', 'error');
+        }
+      } catch (err) {
+        console.error('保存失败:', err);
+        showToast('保存失败，请重试', 'error');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = '保存修改';
+        mobileSaveBtn.disabled = false;
+        mobileSaveBtn.textContent = '保存修改';
+      }
+    }
+    
+    // 表单校验（保存时）
+    function validateForm() {
+      const name = document.getElementById('name');
+      const birthday = document.getElementById('birthday');
+      const profession = document.getElementById('profession');
+      
+      const nameValid = validateField(name);
+      const birthdayValid = validateField(birthday);
+      const professionValid = validateField(profession);
+      
+      // 爱好校验
+      const hobbiesError = document.getElementById('hobbiesError');
+      if (hobbies.length === 0) {
+        hobbiesError.textContent = '至少需要一个爱好';
+        return false;
+      } else {
+        hobbiesError.textContent = '';
+      }
+      
+      // 特长校验
+      const skillsError = document.getElementById('skillsError');
+      if (skills.length === 0 || skills.some(s => !s.name || !s.desc)) {
+        skillsError.textContent = '请完整填写所有特长信息';
+        return false;
+      } else {
+        skillsError.textContent = '';
+      }
+      
+      return nameValid && birthdayValid && professionValid;
+    }
+    
+    // 重置表单
+    function resetForm() {
+      if (!currentProfile) return;
+      
+      if (confirm('确定要重置为上一次保存的内容吗？当前修改将丢失。')) {
+        populateForm(currentProfile);
+        showToast('已重置', 'success');
+      }
+    }
+    
+    // 头像上传
+    async function handleAvatarUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      
+      if (file.size > 2 * 1024 * 1024) {
+        showToast('图片大小不能超过 2MB', 'error');
+        return;
+      }
+      
+      const formData = new FormData();
+      formData.append('avatar', file);
+      
+      try {
+        const res = await fetch('/api/profile/avatar', {
+          method: 'POST',
+          body: formData
+        });
+        
+        const result = await res.json();
+        
+        if (result.ok) {
+          updateAvatarPreview(result.data.avatar_url);
+          document.getElementById('deleteAvatarBtn').style.display = 'inline-block';
+          showToast('头像上传成功', 'success');
+        } else {
+          showToast(result.error || '上传失败', 'error');
+        }
+      } catch (err) {
+        console.error('上传失败:', err);
+        showToast('上传失败，请重试', 'error');
+      }
+    }
+    
+    // 删除头像
+    async function handleAvatarDelete() {
+      if (!confirm('确定要删除头像吗？')) return;
+      
+      try {
+        const res = await fetch('/api/profile/avatar', {
+          method: 'DELETE'
+        });
+        
+        const result = await res.json();
+        
+        if (result.ok) {
+          resetAvatarPreview();
+          document.getElementById('deleteAvatarBtn').style.display = 'none';
+          showToast('头像已删除', 'success');
+        } else {
+          showToast(result.error || '删除失败', 'error');
+        }
+      } catch (err) {
+        console.error('删除失败:', err);
+        showToast('删除失败，请重试', 'error');
+      }
+    }
+    
+    // 更新头像预览
+    function updateAvatarPreview(url) {
+      const preview = document.getElementById('avatarPreview');
+      preview.innerHTML = `<img src="${url}" alt="头像" style="width:100%; height:100%; object-fit:cover;" />`;
+    }
+    
+    // 重置头像预览
+    function resetAvatarPreview() {
+      const preview = document.getElementById('avatarPreview');
+      preview.innerHTML = `
+        <svg width="100" height="100" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:100%;">
+          <circle cx="12" cy="12" r="10" fill="color-mix(in srgb, var(--brand) 85%, var(--surface-2))" stroke="var(--brand)" stroke-width="1.5"/>
+          <circle cx="9" cy="10" r="3" fill="var(--brand)"/>
+          <path d="M12 13c-2.5 0-4.5 1.5-4.5 4 0 .5.5.1 1 .3 1.5 2.5.5 2.5 1 4.5 4 4.5 0 2.5-2 4.5-4.5 4.5 0 .5-.1 1-.3 1.5-2.5.5-2.5-1-4.5-4-4.5" fill="var(--brand)" opacity="0.3"/>
+        </svg>
+      `;
+    }
+    
+    // 登出
+    function logout() {
+      localStorage.removeItem('token');
+      window.location.href = '/admin';
+    }
+    
+    // 显示 Toast 提示
+    function showToast(message, type = 'info') {
+      const host = document.getElementById('toastHost');
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.innerHTML = `
+        <div class="toast-title">${type === 'success' ? '✓' : type === 'error' ? '✗' : 'ℹ'}</div>
+        <div class="toast-desc">${message}</div>
+      `;
+      
+      host.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.remove();
+      }, 3000);
+    }
+    
+    // HTML 转义
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>

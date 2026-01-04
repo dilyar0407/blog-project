@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN" class="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="dilyar 的个人网站：关于我、个人博客、技能特长、兴趣爱好。" />
+  <title>dilyar 的个人网站</title>
+
+  <script>
+    tailwind = { config: { darkMode: 'class' } };
+  </script>
+  <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body class="page">
+  <header class="app-header">
+    <div class="container mx-auto px-4 py-3 flex items-center gap-3">
+      <a href="/" class="brand">
+        <span class="brand-badge">D</span>
+        <span class="brand-title">dilyar 的个人网站</span>
+      </a>
+
+      <!-- 桌面端导航 -->
+      <nav class="navbar ml-auto hidden md:flex">
+        <a class="nav-link is-active" href="/">主页</a>
+        <a class="nav-link" href="/blog">我的博客</a>
+        <a class="nav-link" href="/about">关于我</a>
+        <a class="nav-link" href="/admin">后台</a>
+      </nav>
+
+      <!-- 移动端：汉堡菜单 -->
+      <button class="icon-btn ml-auto md:hidden" data-nav-toggle aria-expanded="false" aria-label="打开菜单">
+        <!-- icon -->
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-nav-panel md:hidden" data-nav-panel>
+      <div class="container mx-auto px-4 py-2 flex items-center gap-3">
+        <a class="nav-link" href="/">主页</a>
+        <a class="nav-link" href="/blog">我的博客</a>
+        <a class="nav-link" href="/about">关于我</a>
+        <a class="nav-link" href="/admin">后台</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container mx-auto py-12">
+    <!-- 个人信息模块（主页全屏聚焦展示） -->
+    <section class="card card-pad" style="background: linear-gradient(135deg, color-mix(in srgb, var(--surface) 98%, var(--brand) 3%), var(--surface)); padding:48px 40px;">
+      <!-- 头像（居中，PC端150px，移动端100px） -->
+      <div class="avatar-center-container" style="width:100px; height:100px; margin:0 auto 32px auto;">
+        <svg width="100" height="100" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:100%;">
+          <circle cx="12" cy="12" r="10" fill="color-mix(in srgb, var(--brand) 85%, var(--surface-2))" stroke="var(--brand)" stroke-width="1.5"/>
+          <circle cx="9" cy="10" r="3" fill="var(--brand)"/>
+          <path d="M12 13c-2.5 0-4.5 1.5-4.5 4 0 .5.5.1 1 .3 1.5 2.5.5 2.5 1 4.5 4 4.5 0 2.5-2 4.5-4.5 4.5 0 .5-.1 1-.3 1.5-2.5.5-2.5-1-4.5-4-4.5" fill="var(--brand)" opacity="0.3"/>
+        </svg>
+      </div>
+
+      <!-- 姓名（视觉核心，最大、加粗） -->
+      <div class="text-center mb-6">
+        <h1 class="text-4xl md:text-5xl font-bold" style="letter-spacing:.3px; color: var(--text); margin-bottom:16px;">dilyar</h1>
+        
+        <!-- 性别与生日（简约标签样式，同层级） -->
+        <div class="flex items-center justify-center gap-4 flex-wrap" style="gap:16px;">
+          <span class="info-tag" style="font-size:14px; padding:6px 14px; background: color-mix(in srgb, var(--brand) 10%, transparent); color: var(--brand); border:1px solid color-mix(in srgb, var(--brand) 25%, transparent); border-radius:6px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:text-bottom; margin-right:4px;">
+              <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            男
+          </span>
+          <span class="info-tag" style="font-size:14px; padding:6px 14px; background: color-mix(in srgb, var(--brand) 10%, transparent); color: var(--brand); border:1px solid color-mix(in srgb, var(--brand) 25%, transparent); border-radius:6px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:text-bottom; margin-right:4px;">
+              <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM9 11H7v2h2v-2zm0 4H7v2h2v-2zm4-4h-2v2h2v-2zm0 4h-2v2h2v-2zm4-4h-2v2h2v-2zm0 4h-2v2h2v-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            1999-01-01
+          </span>
+        </div>
+      </div>
+
+      <!-- 专业（单独一行，字体略大于正文） -->
+      <div class="text-center mb-10">
+        <div class="inline-flex items-center gap-2" style="font-size:18px; color: var(--text); font-weight:600;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: var(--brand);">
+            <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>前端开发与设计</span>
+        </div>
+      </div>
+
+      <!-- 爱好（胶囊标签样式，横向排列） -->
+      <div class="mb-10">
+        <div class="text-center mb-4">
+          <h2 style="font-size:16px; color: var(--muted); font-weight:600;">兴趣爱好</h2>
+        </div>
+        <div class="flex items-center justify-center flex-wrap gap-3" style="gap:12px;">
+          <span class="hobby-tag" style="font-size:14px; padding:8px 16px; background: var(--surface-2); border-radius:8px; color: var(--text); transition:all 0.2s; cursor:default;">📚 阅读技术博客</span>
+          <span class="hobby-tag" style="font-size:14px; padding:8px 16px; background: var(--surface-2); border-radius:8px; color: var(--text); transition:all 0.2s; cursor:default;">💻 编程与开源</span>
+          <span class="hobby-tag" style="font-size:14px; padding:8px 16px; background: var(--surface-2); border-radius:8px; color: var(--text); transition:all 0.2s; cursor:default;">🎵 音乐欣赏</span>
+          <span class="hobby-tag" style="font-size:14px; padding:8px 16px; background: var(--surface-2); border-radius:8px; color: var(--text); transition:all 0.2s; cursor:default;">🏃 运动健身</span>
+          <span class="hobby-tag" style="font-size:14px; padding:8px 16px; background: var(--surface-2); border-radius:8px; color: var(--text); transition:all 0.2s; cursor:default;">🎮 游戏体验</span>
+        </div>
+      </div>
+
+      <!-- 特长（卡片式展示，每个特长配简短描述） -->
+      <div class="mb-8">
+        <div class="text-center mb-6">
+          <h2 style="font-size:16px; color: var(--muted); font-weight:600;">个人特长</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" style="gap:20px;">
+          <div class="skill-card" style="padding:20px; background: var(--surface-2); border-radius:12px; border:1px solid var(--border); transition:all 0.2s;">
+            <div class="flex items-center gap-2 mb-2" style="margin-bottom:8px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: var(--brand);">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span style="font-size:15px; font-weight:600; color: var(--text);">前端开发</span>
+            </div>
+            <p style="font-size:13px; color: var(--muted); line-height:1.6; margin:0;">熟练使用 Vue3 + React + TailwindCSS，构建高性能、响应式的现代化 Web 应用</p>
+          </div>
+
+          <div class="skill-card" style="padding:20px; background: var(--surface-2); border-radius:12px; border:1px solid var(--border); transition:all 0.2s;">
+            <div class="flex items-center gap-2 mb-2" style="margin-bottom:8px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: var(--brand);">
+                <path d="M4 7h16M4 11h16M4 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span style="font-size:15px; font-weight:600; color: var(--text);">UI/UX 设计</span>
+            </div>
+            <p style="font-size:13px; color: var(--muted); line-height:1.6; margin:0;">注重用户体验和视觉细节，能够从用户角度设计直观、美观的界面交互</p>
+          </div>
+
+          <div class="skill-card" style="padding:20px; background: var(--surface-2); border-radius:12px; border:1px solid var(--border); transition:all 0.2s;">
+            <div class="flex items-center gap-2 mb-2" style="margin-bottom:8px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: var(--brand);">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span style="font-size:15px; font-weight:600; color: var(--text);">高效学习</span>
+            </div>
+            <p style="font-size:13px; color: var(--muted); line-height:1.6; margin:0;">快速掌握新技术栈，善于将理论知识转化为实际项目经验</p>
+          </div>
+
+          <div class="skill-card" style="padding:20px; background: var(--surface-2); border-radius:12px; border:1px solid var(--border); transition:all 0.2s;">
+            <div class="flex items-center gap-2 mb-2" style="margin-bottom:8px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: var(--brand);">
+                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span style="font-size:15px; font-weight:600; color: var(--text);">团队协作</span>
+            </div>
+            <p style="font-size:13px; color: var(--muted); line-height:1.6; margin:0;">良好的沟通能力，能够与团队成员高效协作，共同完成项目目标</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mt-16">
+      <div class="card" style="padding:16px; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--surface) 70%, transparent)); border:none;">
+        <div class="text-center text-sm" style="color: var(--muted)">© <span id="year"></span> dilyar · 个人网站</div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- 回到顶部 -->
+  <div id="backToTop" class="backtop">
+    <button class="icon-btn" aria-label="回到顶部" title="回到顶部">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 5l-7 7m7-7l7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <script src="/assets/app.js"></script>
+  <script src="/profile.js"></script>
+  <script>
+    document.getElementById('year').textContent = String(new Date().getFullYear());
+    initPageMotion();
+    initHeaderScroll();
+    initBackToTop();
+    initMobileNav();
+  </script>
+</body>
+</html>
