@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>测试封面图接口</title>
+</head>
+<body>
+  <h1>测试封面图接口</h1>
+  <button onclick="testAPI()">测试接口</button>
+  <div id="result" style="margin-top: 20px; white-space: pre; font-family: monospace;"></div>
+
+  <script>
+    async function testAPI() {
+      try {
+        const response = await fetch('/api/posts');
+        const data = await response.json();
+
+        document.getElementById('result').textContent = JSON.stringify(data, null, 2);
+
+        if (data.data.items.length > 0) {
+          console.log('第一篇文章标题:', data.data.items[0].title);
+          console.log('第一篇文章cover_img_url:', data.data.items[0].cover_img_url);
+          console.log('是否有cover_img_url字段:', 'cover_img_url' in data.data.items[0]);
+        }
+      } catch (error) {
+        document.getElementById('result').textContent = '错误: ' + error.message;
+        console.error(error);
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN" class="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="dilyar 的个人网站：关于我 - 自我介绍、技能特长、兴趣爱好。" />
+  <title>dilyar 的个人网站 · 关于我</title>
+
+  <script>
+    tailwind = { config: { darkMode: 'class' } };
+  </script>
+  <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body class="page">
+  <header class="app-header">
+    <div class="container mx-auto px-4 py-3 flex items-center gap-3">
+      <a href="/" class="brand">
+        <span class="brand-badge">D</span>
+        <span class="brand-title">dilyar 的个人网站</span>
+      </a>
+
+      <!-- 桌面端导航 -->
+      <nav class="navbar ml-auto hidden md:flex">
+        <a class="nav-link" href="/">主页</a>
+        <a class="nav-link" href="/blog">我的博客</a>
+        <a class="nav-link is-active" href="/about">关于我</a>
+        <a class="nav-link" href="/admin">后台</a>
+      </nav>
+
+      <!-- 移动端：汉堡菜单 -->
+      <button class="icon-btn ml-auto md:hidden" data-nav-toggle aria-expanded="false" aria-label="打开菜单">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-nav-panel md:hidden" data-nav-panel>
+      <div class="container mx-auto px-4 py-2 flex items-center gap-3">
+        <a class="nav-link" href="/">主页</a>
+        <a class="nav-link" href="/blog">我的博客</a>
+        <a class="nav-link is-active" href="/about">关于我</a>
+        <a class="nav-link" href="/admin">后台</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container mx-auto py-8">
+    <!-- 头像与基础信息区 -->
+    <section class="card card-pad mb-6">
+      <div class="flex flex-col items-center gap-6">
+        <!-- 头像 -->
+        <div class="avatar-container">
+          <svg width="120" height="120" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="10" fill="color-mix(in srgb, var(--brand) 85%, var(--surface-2))" stroke="var(--brand)" stroke-width="1.5"/>
+            <circle cx="9" cy="10" r="3" fill="var(--brand)"/>
+            <path d="M12 13c-2.5 0-4.5 1.5-4.5 4 0 .5.5.1 1 .3 1.5 2.5.5 2.5 1 4.5 4 4.5 0 2.5-2 4.5-4.5 4.5 0 .5-.1 1-.3 1.5-2.5.5-2.5-1-4.5-4-4.5" fill="var(--brand)" opacity="0.3"/>
+          </svg>
+        </div>
+
+        <!-- 姓名与职业标签 -->
+        <div class="text-center">
+          <h1 class="text-2xl md:text-3xl font-semibold" style="letter-spacing:.2px">dilyar</h1>
+          <div class="mt-3 flex items-center justify-center gap-2" style="flex-wrap:wrap">
+            <span class="pill">前端开发者</span>
+            <span class="pill">技术爱好者</span>
+            <span class="pill">终身学习者</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 个人简介区 -->
+    <section class="card card-pad mb-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-sm font-semibold" style="color: var(--muted)">个人简介</h2>
+      </div>
+      <div class="prose" style="max-width:none; font-size:15px; line-height:1.8; color:var(--text);">
+        <p>
+          你好！我是 dilyar，一名热爱前端开发的技术爱好者。我喜欢探索新的技术栈，享受将想法转化为代码的过程。
+          在日常工作中，我专注于构建高性能、易维护的前端应用。业余时间，我喜欢阅读技术博客、参与开源项目，
+          并将所学到的知识整理分享出来。
+        </p>
+        <p>
+          我相信技术的力量，也注重用户体验和代码质量。每一个项目都是一次学习和成长的机会，
+          我希望通过这个平台记录我的学习历程，与更多的技术爱好者交流碰撞。
+        </p>
+      </div>
+    </section>
+
+    <!-- 技能特长 -->
+    <section class="card card-pad mb-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-sm font-semibold" style="color: var(--muted)">技能特长</h2>
+      </div>
+      <div class="skills-container">
+        <div class="skill-item">
+          <div class="skill-label">前端开发</div>
+          <div class="skill-bar">
+            <div class="skill-progress" style="width:85%"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label">JavaScript/TypeScript</div>
+          <div class="skill-bar">
+            <div class="skill-progress" style="width:80%"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label">React/Vue</div>
+          <div class="skill-bar">
+            <div class="skill-progress" style="width:75%"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label">Node.js/后端</div>
+          <div class="skill-bar">
+            <div class="skill-progress" style="width:65%"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label">UI/UX 设计</div>
+          <div class="skill-bar">
+            <div class="skill-progress" style="width:70%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 兴趣爱好 -->
+    <section class="card card-pad mb-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-sm font-semibold" style="color: var(--muted)">兴趣爱好</h2>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4" style="gap:16px">
+        <div class="interest-item">
+          <div class="interest-icon">📚</div>
+          <div class="interest-text">阅读</div>
+        </div>
+        <div class="interest-item">
+          <div class="interest-icon">💻</div>
+          <div class="interest-text">编程</div>
+        </div>
+        <div class="interest-item">
+          <div class="interest-icon">🎵</div>
+          <div class="interest-text">音乐</div>
+        </div>
+        <div class="interest-item">
+          <div class="interest-icon">🏃</div>
+          <div class="interest-text">运动</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系方式 -->
+    <section class="card card-pad mb-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-sm font-semibold" style="color: var(--muted)">联系方式</h2>
+      </div>
+      <div class="contact-grid">
+        <a href="/" class="contact-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="contact-info">
+            <div class="contact-label">邮箱</div>
+            <div class="contact-value">dilyar@example.com</div>
+          </div>
+        </a>
+        <a href="/" class="contact-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3 4.03-3 9s1.343 9 3 9m-9-9h9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="contact-info">
+            <div class="contact-label">博客地址</div>
+            <div class="contact-value">dilyar.blog</div>
+          </div>
+        </a>
+        <a href="/admin" class="contact-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 7a4 4 0 11-8 0v4a4 4 0 008 0V7zM12 12a4 4 0 11-8 0v4a4 4 0 008 0v-4z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8 21a4 4 0 004-4M12 21a4 4 0 004-4m8-5a4 4 0 004-4m-8 5a4 4 0 004-4M12 21V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="contact-info">
+            <div class="contact-label">后台管理</div>
+            <div class="contact-value">登录管理</div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <footer class="mt-10">
+      <div class="card" style="padding:16px; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--surface) 70%, transparent)); border:none;">
+        <div class="text-center text-sm" style="color: var(--muted)">© <span id="year"></span> dilyar · 个人网站</div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- 回到顶部 -->
+  <div id="backToTop" class="backtop">
+    <button class="icon-btn" aria-label="回到顶部" title="回到顶部">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 5l-7 7m7-7l7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <script src="/assets/app.js"></script>
+  <script>
+    document.getElementById('year').textContent = String(new Date().getFullYear());
+    initPageMotion();
+    initHeaderScroll();
+    initBackToTop();
+    initMobileNav();
+  </script>
+</body>
+</html>
