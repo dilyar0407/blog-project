@@ -4,10 +4,6 @@
     {
       "src": "server/app.js",
       "use": "@vercel/node"
-    },
-    {
-      "src": "public/**",
-      "use": "@vercel/static"
     }
   ],
   "routes": [
@@ -16,19 +12,44 @@
       "dest": "/server/app.js"
     },
     {
+      "src": "/blog",
+      "dest": "/server/app.js"
+    },
+    {
+      "src": "/about",
+      "dest": "/server/app.js"
+    },
+    {
+      "src": "/admin",
+      "dest": "/server/app.js"
+    },
+    {
+      "src": "/post",
+      "dest": "/server/app.js"
+    },
+    {
+      "src": "/profile",
+      "dest": "/server/app.js"
+    },
+    {
       "src": "/uploads/(.*)",
-      "dest": "/uploads/$1"
+      "dest": "/server/app.js"
     },
     {
       "src": "/assets/(.*)",
       "dest": "/public/assets/$1"
     },
     {
-      "src": "/(.*)",
+      "src": "/(.*\\.(html|css|js|svg|png|jpg|jpeg|gif|ico|json))",
       "dest": "/public/$1"
+    },
+    {
+      "src": "/",
+      "dest": "/server/app.js"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/server/app.js"
     }
-  ],
-  "env": {
-    "NODE_ENV": "production"
-  }
+  ]
 }
